@@ -57,7 +57,7 @@ ADDRESS_COUNTRY = 'United Arab Emirates'
 STREET_ADDRESS = 'Shop No. 3, Al Sabkha Building, Nasser Square'
 ADDRESS_LOCALITY = 'Deira, Dubai'
 SLOGAN_EN = 'SMART TECHNOLOGY. BETTER VALUE. PERSONAL SERVICE.'
-CSS_V = '20261126t36'
+CSS_V = '20261126t36-t40'
 # Голосовой звонок с Gemini (кнопка с микрофоном над WhatsApp). Адрес API сервиса magnit-shop (не секрет).
 # Включено по «да» Арсена 25.11.2026 16:28. Кнопка появляется, только если сервер отвечает enabled.
 # MAGNIT_VOICE_CALL_API='' при сборке убирает скрипт со страниц.
@@ -226,7 +226,7 @@ def build(lang):
         )
     groups += '</div>' 
     # T0036: у каждой услуги звонок в свой отдел (кабинет): ремонт и гарантия, оценка и обмен, продажи.
-    SRV_CALL = {'tradein': ('call:buyback', 'mg.call.buyback'), 'repair': ('call:service', 'mg.call.service'), 'warranty': ('call:service', 'mg.call.service')}
+    SRV_CALL = {'tradein': ('call:buyback', 'mg.call.buyback'), 'repair': ('call:service', 'mg.call.service'), 'warranty': ('call:service', 'mg.call.service'), 'delivery': ('call:delivery', 'mg.call.delivery')}
     def srv_call(k):
         act, lbl = SRV_CALL.get(k, ('call:sales', 'mg.call'))
         return mg(act, 'phone', s(lbl), 'btn ghost sm srv-call')
@@ -308,7 +308,9 @@ def build(lang):
     voice_html = f'<link rel="stylesheet" href="/assets/magnit-connect.css?v={CSS_V}"><script src="/assets/magnit-connect.js?v={CSS_V}" defer></script>'
     fab_html = ''
     phone_rows = ''.join(f'<p class="big"><bdi dir="ltr">{txt}</bdi></p>' for num, txt in PHONES)
-    call_btns = mg('call', 'phone', s('mg.call'), 'btn primary') + mg('chat', 'chat', s('mg.chat'), 'btn')
+    # T0040: четыре кнопки отделов; каждая открывает звонок в приложении, чат, WhatsApp, Telegram и телефон отдела.
+    call_btns = (f'<p class="mt"><b>{s("mg.deps")}</b></p>' + ''.join(mg(f'call:{d}', 'phone', s(f'mg.dep.{d}'), 'btn primary' if d == 'sales' else 'btn') for d in ('sales', 'service', 'buyback', 'delivery'))
+                 + mg('chat', 'chat', s('mg.chat'), 'btn'))
     tg_crows = ''
     if has(TG_CH): tg_crows += crow(TG_CH, "ch", s("l.channel"), TG_CH_HANDLE)
     if has(TG_SHOP): tg_crows += crow(TG_SHOP, "tg", s("cta.shop"), TG_SHOP_HANDLE)
