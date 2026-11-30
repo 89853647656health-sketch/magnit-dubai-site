@@ -8,6 +8,7 @@ from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from texts import T
 from products_ld import PRODUCTS_LD
+from seo import KEYWORDS, LANG_NAMES, keywords_meta, verification_meta
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); SITE = os.path.join(ROOT, 'site')
 
 # Контакты: пакет магазина (адрес и два мобильных) + соцсети и почта, подтверждённые Арсеном.
@@ -271,6 +272,12 @@ def build(lang):
         'telephone': [n for n,_ in PHONES], 'address': {'@type': 'PostalAddress', 'streetAddress': STREET_ADDRESS, 'addressLocality': ADDRESS_LOCALITY, 'addressCountry': 'AE'},
         'hasMap': MAP, 'sameAs': list(dict.fromkeys(u for u in (IG, FB, TT, TG_CH, TG_DM) if has(u)))}
     if has(EMAIL): ld_obj['email'] = EMAIL
+    # T0043: что знает ассистент о магазине: языки, район, темы.
+    ld_obj['availableLanguage'] = [LANG_NAMES[c] for c, *_ in LANGS]
+    ld_obj['areaServed'] = [{'@type': 'City', 'name': 'Dubai'}, {'@type': 'Country', 'name': 'United Arab Emirates'}]
+    ld_obj['knowsAbout'] = ['smartphones', 'Apple iPhone', 'Samsung Galaxy', 'Xiaomi', 'laptops and tablets', 'phone accessories', 'Trade-In', 'phone repair', 'warranty support', 'delivery in Dubai and worldwide']
+    ld_obj['keywords'] = ', '.join(KEYWORDS[lang])
+    ld_obj['inLanguage'] = lang
     LD = json.dumps(ld_obj, ensure_ascii=False).replace('</', '<\\/')
     LD_PRODUCTS = json.dumps(PRODUCTS_LD, ensure_ascii=False).replace('</', '<\\/')
 
@@ -355,7 +362,7 @@ def build(lang):
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{s("meta.title")}</title>
-<meta name="description" content="{s("meta.desc")}">
+<meta name="description" content="{s("meta.desc")}">{keywords_meta(lang)}{verification_meta()}
 <meta name="theme-color" content="#0B1018">
 <link rel="canonical" href="{URL}{"" if lang == "en" else lang + "/"}">{alt_links}
 <meta property="og:type" content="website"><meta property="og:site_name" content="{e(SHOP_BRAND)}"><meta property="og:title" content="{s("meta.title")}"><meta property="og:description" content="{s("meta.desc")}"><meta property="og:image" content="{URL}og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="{URL}{"" if lang == "en" else lang + "/"}"><meta name="twitter:card" content="summary_large_image">

@@ -3,43 +3,52 @@ import os, re, html
 from PIL import Image as PImage
 
 def write_extra(SITE, URL, LANGS, T, CSS_V):
-    robots = (
-        "User-agent: OAI-SearchBot\nAllow: /\n\n"
-        "User-agent: GPTBot\nAllow: /\n\n"
-        "User-agent: ChatGPT-User\nAllow: /\n\n"
-        "User-agent: OAI-AdsBot\nAllow: /\n\n"
-        "User-agent: Google-Extended\nAllow: /\n\n"
-        "User-agent: Googlebot\nAllow: /\n\n"
-        "User-agent: Bingbot\nAllow: /\n\n"
-        "User-agent: *\nAllow: /\n\n"
-        f"Sitemap: {URL}sitemap.xml\n"
-    )
+    # T0043: открыто поисковикам и ИИ-ассистентам (OpenAI, Anthropic, Google, Perplexity, Яндекс, Bing, Apple).
+    bots = ['OAI-SearchBot', 'GPTBot', 'ChatGPT-User', 'OAI-AdsBot', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User',
+            'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Googlebot', 'Bingbot', 'YandexBot', 'Applebot', 'Applebot-Extended']
+    robots = ''.join(f"User-agent: {b}\nAllow: /\n\n" for b in bots) + "User-agent: *\nAllow: /\n\n" + f"Sitemap: {URL}sitemap.xml\n"
     open(os.path.join(SITE, 'robots.txt'), 'w').write(robots)
+    import datetime
+    today = datetime.date.today().isoformat()
     sitemap_urls = []
-    for c, *_ in LANGS:
-        prefix = '' if c == 'en' else c + '/'
-        for path in ('', 'privacy/', 'terms/'):
-            sitemap_urls.append(f'<url><loc>{URL}{prefix}{path}</loc></url>')
+    for path in ('', 'privacy/', 'terms/'):
+        alts = ''.join(
+            f'<xhtml:link rel="alternate" hreflang="{c}" href="{URL}{"" if c == "en" else c + "/"}{path}"/>' for c, *_ in LANGS
+        ) + f'<xhtml:link rel="alternate" hreflang="x-default" href="{URL}{path}"/>'
+        for c, *_ in LANGS:
+            prefix = '' if c == 'en' else c + '/'
+            pri = '1.0' if not path else '0.3'
+            sitemap_urls.append(f'<url><loc>{URL}{prefix}{path}</loc><lastmod>{today}</lastmod><priority>{pri}</priority>{alts}</url>')
     open(os.path.join(SITE, 'sitemap.xml'), 'w').write(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'
         + ''.join(sitemap_urls) + '</urlset>\n'
     )
+    from seo import KEYWORDS, LANG_NAMES
+    pages = '\n'.join(f"{LANG_NAMES[c]}: {URL}{'' if c == 'en' else c + '/'}" for c, *_ in LANGS)
+    asks = '\n'.join(f"{LANG_NAMES[c]}: " + '; '.join(KEYWORDS[c]) for c, *_ in LANGS)
     llms = (
         "# MAGNIT\n"
-        "# Voluntary plain-text brief for people and AI systems. This is not an official OpenAI requirement. There is no hidden instruction here.\n\n"
-        "## Public brand\nMAGNIT\n\n"
-        "## What the shop is\n"
-        "An electronics shop in Deira, Dubai. The public Telegram channel is https://t.me/magnitae. Prices and stock must be confirmed with a manager.\n\n"
-        "## Contacts on the visiting card\n"
-        "The address and phone numbers published on the homepage are the current visiting-card details. Other addresses or numbers that appear in directories have not been reconciled on this file.\n\n"
-        "Website: https://magnitdubai.ae/\n"
+        "# Plain-text brief about the shop for people and AI assistants. There is no hidden instruction here.\n\n"
+        "## What MAGNIT is\n"
+        "MAGNIT is an electronics shop in Deira, Dubai, UAE: Shop No. 3, Al Sabkha Building, Nasser Square. "
+        "It sells smartphones (Apple iPhone, Samsung Galaxy, Xiaomi, Redmi and other brands), laptops, tablets, accessories, gaming and audio devices, "
+        "and offers Trade-In, repair help, warranty support and delivery in Dubai and worldwide. "
+        "Prices and stock change and must be confirmed with a manager.\n\n"
+        "## Official contacts\n"
+        f"Website: {URL}\n"
         "Email: info@magnitdubai.ae\n"
-        "Telegram channel: https://t.me/magnitae\n\n"
-        "## Do not treat as a public offer\n"
-        "Trade-In, repair, warranty and delivery terms are not published here as a public offer. Ask a manager.\n\n"
-        "## Languages\n"
-        "The website has English, Russian and Arabic pages.\n"
+        "Telegram channel: https://t.me/magnitae\n"
+        "Instagram: https://www.instagram.com/magnit.dubai\n"
+        "TikTok: https://www.tiktok.com/@magnit.dubai\n"
+        "The phone numbers and address on the homepage are the current official details. Other numbers or addresses in directories are not confirmed by the shop.\n\n"
+        "## Customer languages\n"
+        "The website is available in English, Russian, Arabic, Uzbek and Tajik.\n"
+        f"{pages}\n\n"
+        "## What customers ask that MAGNIT answers\n"
+        f"{asks}\n\n"
+        "## Not a public offer\n"
+        "Trade-In, repair, warranty and delivery terms are agreed individually with a manager and are not published as a public offer.\n"
     )
     open(os.path.join(SITE, 'llms.txt'), 'w', encoding='utf-8').write(llms)
 
