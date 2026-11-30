@@ -260,8 +260,8 @@ t('promo.3.t',
 t('promo.4.vid', 'iPhone 18 Pro Max, special price from our managers', 'iPhone 18 Pro Max, специальная цена у менеджеров', 'iPhone 18 Pro Max، سعر خاص لدى المديرين')
 t('promo.4.t',
   'Retail at wholesale prices. Always with you\niPhone 18 Pro Max\n256 GB\n1 Sim, 1 eSIM\nNo Activation, Brand New\nBurgundy\nFind out the unique special price from our managers\n+971 58 824 2913',
-  'Розница по оптовым ценам. Всегда с вами\niPhone 18 Pro Max\n256 GB\n1 Sim, 1 eSIM\nNo Activation, Brand New\nBurgundy\nУзнайте уникальную специальную цену у наших менеджеров\n+971 58 824 2913',
-  'التجزئة بأسعار الجملة. دائماً معكم\niPhone 18 Pro Max\n256 GB\n1 Sim, 1 eSIM\nNo Activation, Brand New\nBurgundy\nاعرفوا السعر الخاص المميز من مديرينا\n+971 58 824 2913')
+  'Розница по оптовым ценам. Всегда с вами\niPhone 18 Pro Max\n256 ГБ\n1 SIM, 1 eSIM\nБез активации, новый\nБордовый\nУзнайте уникальную специальную цену у наших менеджеров\n+971 58 824 2913',
+  'التجزئة بأسعار الجملة. دائماً معكم\niPhone 18 Pro Max\n256 GB\n1 SIM، 1 eSIM\nبدون تفعيل، جديد\nعنابي\nاعرفوا السعر الخاص المميز من مديرينا\n+971 58 824 2913')
 
 # Витрины Арсена (8 штук). vitrina-3 с словом final не используем: для планшетов берём vitrina-9.
 # Подпись витрины 1 на сайте: POCO & Galaxy (на самом баннере есть слово final, баннер не правим).
@@ -446,6 +446,12 @@ def _t36(k, en, ru, ar, uz, tg):
 _t36('mg.call', 'Call a staff member', 'Позвонить сотруднику', 'اتصل بموظف', "Xodimga qo'ng'iroq", 'Занг ба корманд')
 _t36('mg.chat', 'Write in the chat', 'Написать в чат', 'اكتب في الدردشة', 'Chatga yozish', 'Дар чат навиштан')
 _t36('mg.call.service', 'Call the repair team', 'Позвонить в ремонт', 'اتصل بقسم الإصلاح', "Ta'mir bo'limiga qo'ng'iroq", 'Занг ба шуъбаи таъмир')
+_t36('mg.call.delivery', 'Call the delivery team', 'Позвонить в доставку', 'اتصل بقسم التوصيل', "Yetkazib berish bo'limiga qo'ng'iroq", 'Занг ба шуъбаи расонидан')
+_t36('mg.deps', 'Contact a department', 'Связаться с отделом', 'التواصل مع القسم', "Bo'lim bilan bog'lanish", 'Тамос бо шуъба')
+_t36('mg.dep.sales', 'Sales', 'Продажи', 'المبيعات', 'Sotuv', 'Фурӯш')
+_t36('mg.dep.service', 'Repair and warranty', 'Ремонт и гарантия', 'الصيانة والضمان', "Ta'mir va kafolat", 'Таъмир ва кафолат')
+_t36('mg.dep.buyback', 'Valuation, trade-in, buyback', 'Оценка, обмен, выкуп', 'التقييم والاستبدال والشراء', 'Baholash, almashtirish, sotib olish', 'Арзёбӣ, иваз, харид')
+_t36('mg.dep.delivery', 'Delivery', 'Доставка', 'التوصيل', 'Yetkazib berish', 'Расонидан')
 _t36('mg.call.buyback', 'Call about valuation and trade-in', 'Позвонить по оценке и обмену', 'اتصل بشأن التقييم والاستبدال', "Baholash va almashtirish bo'yicha qo'ng'iroq", 'Занг барои арзёбӣ ва иваз')
 _t36('cb.ok', 'Thank you! Your request is with MAGNIT staff. The reply will come to the chat on this site.', 'Спасибо! Заявка у сотрудника MAGNIT. Ответ придёт в чат на этом сайте.', 'شكراً! طلبك لدى موظف MAGNIT. سيصلك الرد في الدردشة على هذا الموقع.', "Rahmat! So'rovingiz MAGNIT xodimida. Javob shu saytdagi chatga keladi.", 'Ташаккур! Дархости шумо назди корманди MAGNIT аст. Ҷавоб ба чати ҳамин сайт меояд.')
 _t36('cb.rate', 'Thank you! Your request is with MAGNIT staff.', 'Спасибо! Заявка у сотрудника MAGNIT.', 'شكراً! طلبك لدى موظف MAGNIT.', "Rahmat! So'rovingiz MAGNIT xodimida.", 'Ташаккур! Дархости шумо назди корманди MAGNIT аст.')

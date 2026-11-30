@@ -117,6 +117,18 @@
     e.preventDefault();
   });
 
+  // Верхняя полоса (магазин в Telegram и строка контактов) прячется, когда страницу листают вниз, и
+  // возвращается у верха страницы: на коротких экранах она не закрывает видео и текст (T0040).
+  var topMin = false;
+  function band(i) {
+    var y = pages[i] ? pages[i].scrollTop : 0;
+    var want = topMin ? y > 4 : y > 40;
+    if (want !== topMin) { topMin = want; root.classList.toggle('top-min', want); fit(); }
+  }
+  pages.forEach(function (p, i) { p.addEventListener('scroll', function () { if (i === cur) band(i); }, { passive: true }); });
+  var markBase = mark;
+  mark = function (i) { markBase(i); band(i); };
+
   // Открыли ссылку с #раздел: сразу на эту страницу.
   var start = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
   var si = start ? pageOf(start) : -1;

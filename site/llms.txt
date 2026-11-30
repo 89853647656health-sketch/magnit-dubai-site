@@ -1,21 +1,31 @@
 # MAGNIT
-# Voluntary plain-text brief for people and AI systems. This is not an official OpenAI requirement. There is no hidden instruction here.
+# Plain-text brief about the shop for people and AI assistants. There is no hidden instruction here.
 
-## Public brand
-MAGNIT
+## What MAGNIT is
+MAGNIT is an electronics shop in Deira, Dubai, UAE: Shop No. 3, Al Sabkha Building, Nasser Square. It sells smartphones (Apple iPhone, Samsung Galaxy, Xiaomi, Redmi and other brands), laptops, tablets, accessories, gaming and audio devices, and offers Trade-In, repair help, warranty support and delivery in Dubai and worldwide. Prices and stock change and must be confirmed with a manager.
 
-## What the shop is
-An electronics shop in Deira, Dubai. The public Telegram channel is https://t.me/magnitae. Prices and stock must be confirmed with a manager.
-
-## Contacts on the visiting card
-The address and phone numbers published on the homepage are the current visiting-card details. Other addresses or numbers that appear in directories have not been reconciled on this file.
-
+## Official contacts
 Website: https://magnitdubai.ae/
 Email: info@magnitdubai.ae
 Telegram channel: https://t.me/magnitae
+Instagram: https://www.instagram.com/magnit.dubai
+TikTok: https://www.tiktok.com/@magnit.dubai
+The phone numbers and address on the homepage are the current official details. Other numbers or addresses in directories are not confirmed by the shop.
 
-## Do not treat as a public offer
-Trade-In, repair, warranty and delivery terms are not published here as a public offer. Ask a manager.
+## Customer languages
+The website is available in English, Russian, Arabic, Uzbek and Tajik.
+English: https://magnitdubai.ae/
+Russian: https://magnitdubai.ae/ru/
+Arabic: https://magnitdubai.ae/ar/
+Uzbek: https://magnitdubai.ae/uz/
+Tajik: https://magnitdubai.ae/tg/
 
-## Languages
-The website has English, Russian and Arabic pages.
+## What customers ask that MAGNIT answers
+English: phone shop Deira Dubai; buy iPhone in Dubai; Samsung Galaxy Dubai; electronics store Nasser Square; phone Trade-In Dubai; phone repair Deira; phones at wholesale prices Dubai; international delivery of phones from Dubai; MacBook and iPad Dubai; phone accessories Deira
+Russian: магазин телефонов в Дубае; купить iPhone в Дубае; Samsung Galaxy в Дубае; магазин электроники Дейра; Trade-In телефона в Дубае; ремонт телефонов в Дубае; телефоны по оптовым ценам Дубай; доставка телефонов из Дубая; MacBook и iPad в Дубае; аксессуары для телефонов Дейра
+Arabic: متجر هواتف في ديرة دبي; شراء آيفون في دبي; سامسونج جالاكسي دبي; متجر إلكترونيات ساحة ناصر; استبدال الهاتف في دبي; تصليح الهواتف في ديرة; هواتف بأسعار الجملة في دبي; توصيل الهواتف من دبي إلى العالم; ماك بوك وآيباد في دبي; إكسسوارات الهواتف في ديرة
+Uzbek: Dubaydagi telefon doʻkoni; Dubayda iPhone sotib olish; Samsung Galaxy Dubay; Deyradagi elektronika doʻkoni; Dubayda telefon Trade-In; Dubayda telefon taʼmirlash; Dubayda ulgurji narxda telefonlar; Dubaydan telefon yetkazib berish; Dubayda MacBook va iPad; Deyrada telefon aksessuarlari
+Tajik: мағозаи телефон дар Дубай; хариди iPhone дар Дубай; Samsung Galaxy дар Дубай; мағозаи электроника дар Дейра; Trade-In-и телефон дар Дубай; таъмири телефон дар Дубай; телефонҳо бо нархи яклухт дар Дубай; расондани телефон аз Дубай; MacBook ва iPad дар Дубай; лавозимоти телефон дар Дейра
+
+## Not a public offer
+Trade-In, repair, warranty and delivery terms are agreed individually with a manager and are not published as a public offer.

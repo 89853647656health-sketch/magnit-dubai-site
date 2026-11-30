@@ -8,6 +8,7 @@ from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from texts import T
 from products_ld import PRODUCTS_LD
+from seo import KEYWORDS, LANG_NAMES, keywords_meta, verification_meta
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); SITE = os.path.join(ROOT, 'site')
 
 # Контакты: пакет магазина (адрес и два мобильных) + соцсети и почта, подтверждённые Арсеном.
@@ -57,7 +58,7 @@ ADDRESS_COUNTRY = 'United Arab Emirates'
 STREET_ADDRESS = 'Shop No. 3, Al Sabkha Building, Nasser Square'
 ADDRESS_LOCALITY = 'Deira, Dubai'
 SLOGAN_EN = 'SMART TECHNOLOGY. BETTER VALUE. PERSONAL SERVICE.'
-CSS_V = '20261126t36'
+CSS_V = '20261126t36-t40'
 # Голосовой звонок с Gemini (кнопка с микрофоном над WhatsApp). Адрес API сервиса magnit-shop (не секрет).
 # Включено по «да» Арсена 25.11.2026 16:28. Кнопка появляется, только если сервер отвечает enabled.
 # MAGNIT_VOICE_CALL_API='' при сборке убирает скрипт со страниц.
@@ -226,7 +227,7 @@ def build(lang):
         )
     groups += '</div>' 
     # T0036: у каждой услуги звонок в свой отдел (кабинет): ремонт и гарантия, оценка и обмен, продажи.
-    SRV_CALL = {'tradein': ('call:buyback', 'mg.call.buyback'), 'repair': ('call:service', 'mg.call.service'), 'warranty': ('call:service', 'mg.call.service')}
+    SRV_CALL = {'tradein': ('call:buyback', 'mg.call.buyback'), 'repair': ('call:service', 'mg.call.service'), 'warranty': ('call:service', 'mg.call.service'), 'delivery': ('call:delivery', 'mg.call.delivery')}
     def srv_call(k):
         act, lbl = SRV_CALL.get(k, ('call:sales', 'mg.call'))
         return mg(act, 'phone', s(lbl), 'btn ghost sm srv-call')
@@ -271,6 +272,12 @@ def build(lang):
         'telephone': [n for n,_ in PHONES], 'address': {'@type': 'PostalAddress', 'streetAddress': STREET_ADDRESS, 'addressLocality': ADDRESS_LOCALITY, 'addressCountry': 'AE'},
         'hasMap': MAP, 'sameAs': list(dict.fromkeys(u for u in (IG, FB, TT, TG_CH, TG_DM) if has(u)))}
     if has(EMAIL): ld_obj['email'] = EMAIL
+    # T0043: что знает ассистент о магазине: языки, район, темы.
+    ld_obj['availableLanguage'] = [LANG_NAMES[c] for c, *_ in LANGS]
+    ld_obj['areaServed'] = [{'@type': 'City', 'name': 'Dubai'}, {'@type': 'Country', 'name': 'United Arab Emirates'}]
+    ld_obj['knowsAbout'] = ['smartphones', 'Apple iPhone', 'Samsung Galaxy', 'Xiaomi', 'laptops and tablets', 'phone accessories', 'Trade-In', 'phone repair', 'warranty support', 'delivery in Dubai and worldwide']
+    ld_obj['keywords'] = ', '.join(KEYWORDS[lang])
+    ld_obj['inLanguage'] = lang
     LD = json.dumps(ld_obj, ensure_ascii=False).replace('</', '<\\/')
     LD_PRODUCTS = json.dumps(PRODUCTS_LD, ensure_ascii=False).replace('</', '<\\/')
 
@@ -308,7 +315,9 @@ def build(lang):
     voice_html = f'<link rel="stylesheet" href="/assets/magnit-connect.css?v={CSS_V}"><script src="/assets/magnit-connect.js?v={CSS_V}" defer></script>'
     fab_html = ''
     phone_rows = ''.join(f'<p class="big"><bdi dir="ltr">{txt}</bdi></p>' for num, txt in PHONES)
-    call_btns = mg('call', 'phone', s('mg.call'), 'btn primary') + mg('chat', 'chat', s('mg.chat'), 'btn')
+    # T0040: четыре кнопки отделов; каждая открывает звонок в приложении, чат, WhatsApp, Telegram и телефон отдела.
+    call_btns = (f'<p class="mt"><b>{s("mg.deps")}</b></p>' + ''.join(mg(f'call:{d}', 'phone', s(f'mg.dep.{d}'), 'btn primary' if d == 'sales' else 'btn') for d in ('sales', 'service', 'buyback', 'delivery'))
+                 + mg('chat', 'chat', s('mg.chat'), 'btn'))
     tg_crows = ''
     if has(TG_CH): tg_crows += crow(TG_CH, "ch", s("l.channel"), TG_CH_HANDLE)
     if has(TG_SHOP): tg_crows += crow(TG_SHOP, "tg", s("cta.shop"), TG_SHOP_HANDLE)
@@ -353,7 +362,7 @@ def build(lang):
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{s("meta.title")}</title>
-<meta name="description" content="{s("meta.desc")}">
+<meta name="description" content="{s("meta.desc")}">{keywords_meta(lang)}{verification_meta()}
 <meta name="theme-color" content="#0B1018">
 <link rel="canonical" href="{URL}{"" if lang == "en" else lang + "/"}">{alt_links}
 <meta property="og:type" content="website"><meta property="og:site_name" content="{e(SHOP_BRAND)}"><meta property="og:title" content="{s("meta.title")}"><meta property="og:description" content="{s("meta.desc")}"><meta property="og:image" content="{URL}og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="{URL}{"" if lang == "en" else lang + "/"}"><meta name="twitter:card" content="summary_large_image">
