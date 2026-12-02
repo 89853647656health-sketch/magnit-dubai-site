@@ -119,11 +119,17 @@
 
   // Верхняя полоса (магазин в Telegram и строка контактов) прячется, когда страницу листают вниз, и
   // возвращается у верха страницы: на коротких экранах она не закрывает видео и текст (T0040).
-  var topMin = false;
+  // T0056: без дрожания. Скрытие полосы меняет высоту страницы и сдвигает прокрутку; раньше это снова
+  // переключало полосу, и первый экран дрожал. Теперь после переключения 400 мс изменения прокрутки не
+  // учитываются, а вернуть полосу можно только у самого верха и только при прокрутке вверх.
+  var topMin = false, lockUntil = 0, lastY = 0;
   function band(i) {
     var y = pages[i] ? pages[i].scrollTop : 0;
-    var want = topMin ? y > 4 : y > 40;
-    if (want !== topMin) { topMin = want; root.classList.toggle('top-min', want); fit(); }
+    var now = Date.now(), up = y < lastY;
+    lastY = y;
+    if (now < lockUntil) return;
+    var want = topMin ? !(y <= 2 && up) : y > 60;
+    if (want !== topMin) { topMin = want; lockUntil = now + 400; root.classList.toggle('top-min', want); fit(); }
   }
   pages.forEach(function (p, i) { p.addEventListener('scroll', function () { if (i === cur) band(i); }, { passive: true }); });
   var markBase = mark;
