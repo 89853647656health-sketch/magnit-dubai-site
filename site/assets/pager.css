@@ -26,3 +26,17 @@
 .top-min .shop-bar,.top-min .quick-bar{display:none}
 .pager-on .pager>.hero{justify-content:flex-start}.pager-on .pager>.hero>.hero-in{margin-block:auto}
 @media (max-height:640px){.pager-on .pager>.hero{padding-top:6px}.pager-on .pager>.hero .hero-media{margin:4px auto 10px}.pager-on .pager>.hero .hero-info h1{font-size:24px;margin-bottom:6px}.pager-on .pager>.hero .hero-info{padding-top:0}}
+/* T0060: плавающая кнопка звонка не перекрывает текст. Панель стоит в нижнем ряду рядом с панелью страниц
+   (а не над ней), нижний отступ страницы равен высоте этого ряда плюс safe-area. */
+.pager>.page{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.mgw-root .mgw-bar{bottom:calc(12px + env(safe-area-inset-bottom,0px));inset-inline-end:max(12px,env(safe-area-inset-right,0px))}
+@media (max-width:700px){
+  /* на телефоне только круглая иконка агента в углу; чат и звонок сотруднику остаются в верхней строке, в разделе «Отделы» и в контактах */
+  .mgw-root .mgw-bar{padding:0;gap:0;border:0;background:none;box-shadow:none;border-radius:50%}
+  .mgw-root .mgw-bar .mgw-btn{display:none}
+  .mgw-root .mgw-bar .action-btn{width:50px;height:50px;min-height:50px;padding:0;justify-content:center;border-radius:50%;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+  .mgw-root .mgw-bar .action-btn svg{width:24px;height:24px}
+  .mgw-root .mgw-bar .action-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}
+/* очень узкий экран: круглая кнопка над панелью страниц, чтобы не наезжать на неё */
+@media (max-width:349px){.mgw-root .mgw-bar{bottom:calc(70px + env(safe-area-inset-bottom,0px))}.pager>.page{padding-bottom:calc(132px + env(safe-area-inset-bottom,0px))}}
