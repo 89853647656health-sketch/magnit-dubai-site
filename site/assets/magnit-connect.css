@@ -403,4 +403,6 @@
   background: var(--card);
   color: inherit;
 }
+.voice-volume { display: flex; align-items: center; gap: 10px; margin: 8px 0; font-size: 14px; }
+.voice-volume input[type='range'] { flex: 1; min-height: 32px; accent-color: currentColor; }
 .chat-sheet,.voice-sheet{z-index:1000}
