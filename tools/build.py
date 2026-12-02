@@ -58,7 +58,7 @@ ADDRESS_COUNTRY = 'United Arab Emirates'
 STREET_ADDRESS = 'Shop No. 3, Al Sabkha Building, Nasser Square'
 ADDRESS_LOCALITY = 'Deira, Dubai'
 SLOGAN_EN = 'SMART TECHNOLOGY. BETTER VALUE. PERSONAL SERVICE.'
-CSS_V = '20261202t59'
+CSS_V = '20261202t60'
 # Голосовой звонок с Gemini (кнопка с микрофоном над WhatsApp). Адрес API сервиса magnit-shop (не секрет).
 # Включено по «да» Арсена 25.11.2026 16:28. Кнопка появляется, только если сервер отвечает enabled.
 # MAGNIT_VOICE_CALL_API='' при сборке убирает скрипт со страниц.
@@ -209,7 +209,7 @@ def build(lang):
     alt_links = ''.join(f'<link rel="alternate" hreflang="{c}" href="{URL}{"" if c == "en" else c + "/"}">' for c, *_ in LANGS) + f'<link rel="alternate" hreflang="x-default" href="{URL}">'
     nav = ''.join(
         (f'<a href="#about" data-about-open="1">{s("nav.about")}</a>' if k == 'about' else f'<a href="#{a}">{s("nav." + k)}</a>')
-        for a, k in [('deals', 'deals'), ('products', 'products'), ('services', 'services'), ('why', 'why'), ('contacts', 'contacts'), ('about', 'about')]
+        for a, k in [('deals', 'deals'), ('products', 'products'), ('services', 'services'), ('departments', 'depts'), ('why', 'why'), ('contacts', 'contacts'), ('about', 'about')]
     )
     groups = '<div class="show-grid">'
     for i, n in enumerate(SHOWCASES):
@@ -232,6 +232,12 @@ def build(lang):
         act, lbl = SRV_CALL.get(k, ('call:sales', 'mg.call'))
         return mg(act, 'phone', s(lbl), 'btn ghost sm srv-call')
     services = ''.join(f'<article class="srv"><span class="srv-ic">{ic(icn)}</span><h3>{s(f"s.{k}.h")}</h3><p>{s(f"s.{k}.s")}</p>{more(f"s.{k}.m")}{srv_call(k)}</article>' for k, icn in SERV)
+    # T0060: раздел «Отделы» (как в маркете): название, подпись, описание и кнопка связи с отделом.
+    DEPT_ICONS = [('sales', 'phone-d'), ('service', 'tool'), ('buyback', 'swap'), ('delivery', 'truck')]
+    depts = ''.join(
+        f'<article class="srv dep" id="dep-{d}"><span class="srv-ic">{ic(icn)}</span><h3>{s("mg.dep." + d)}</h3>'
+        f'<p class="dep-s">{s("dep." + d + ".s")}</p><p>{s("dep." + d + ".t")}</p>'
+        f'{mg("call:" + d, "phone", s("dep.btn"), "btn ghost sm srv-call")}</article>' for d, icn in DEPT_ICONS)
     journey = ''.join(f'<li><b>{num(i)}</b><h4>{s(f"j.{i}.h")}</h4><p>{s(f"j.{i}.t")}</p></li>' for i in range(1, 6))
     n_why = max(i for i in range(1, 16) if f'r.{i}.h' in L)
     reasons = ''.join(f'<li class="rs"><span class="rs-n">{num(i)}</span><h3>{s(f"r.{i}.h")}</h3><p>{s(f"r.{i}.t")}</p></li>' for i in range(1, n_why + 1))
@@ -414,6 +420,11 @@ def build(lang):
 <div class="head"><p class="label">{s("srv.label")}</p><h2>{s("srv.h2")}</h2><p>{s("srv.lead")}</p></div>
 <div class="srvs">{services}</div>
 <div class="journey"><p class="label">{s("j.label")}</p><ol>{journey}</ol></div>
+</div></section>
+<section class="sec" id="departments"><div class="wrap">
+<div class="head"><p class="label">{s("dep.label")}</p><h2>{s("dep.h2")}</h2><p>{s("dep.lead")}</p></div>
+<div class="srvs deps">{depts}</div>
+<p class="note dep-hours"><b>{s("dep.hours.h")}:</b> {s("dep.hours.t")}</p>
 </div></section>
 <section class="sec alt" id="why"><div class="wrap">
 <div class="head"><p class="label">{s("why.label")}</p><h2>{s("why.h2")}</h2></div>

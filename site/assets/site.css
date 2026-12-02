@@ -364,3 +364,11 @@ bdi{unicode-bidi:isolate}
 [lang=tg]{--f:"GP Noto Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--fh:var(--f);font-family:var(--f)}
 [lang=tg] .brand-t,[lang=tg] .lang-menu a b,[lang=tg] .addr address,[lang=tg] .crow-t bdi,[lang=tg] .foot-b{font-family:var(--f)}
 [lang=tg] .journey li{min-width:0}[lang=tg] .journey h4,[lang=tg] .journey p{overflow-wrap:anywhere;hyphens:auto}
+/* T0060: раздел «Отделы» (4 карточки) и строка часов работы. */
+.srvs.deps{grid-template-columns:repeat(4,1fr)}
+.dep .dep-s{color:var(--tx);font-weight:700;margin-bottom:6px}
+.dep .srv-call{margin-top:auto;align-self:flex-start}
+.dep>p:not(.dep-s){margin-bottom:16px}
+.dep-hours b{color:var(--tx)}
+@media (max-width:1180px){.srvs.deps{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:700px){.srvs.deps{grid-template-columns:1fr}}
