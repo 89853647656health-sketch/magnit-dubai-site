@@ -13,14 +13,16 @@
 .mgw-bar .action-btn{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:6px 14px;border:0;border-radius:999px;background:var(--act);color:var(--on-act);font-weight:800;font-size:14px;line-height:1.1;white-space:nowrap}
 .mgw-bar .action-btn svg{width:18px;height:18px;flex:none}
 .mgw-bar .action-btn.hangup{background:#d93025;color:#fff}
+.mgw-bar .action-btn .agent-label-short{display:none}
 .mgw-btn{display:grid;place-items:center;width:38px;height:38px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--card2);color:var(--orange)}
 .mgw-btn svg{width:18px;height:18px}
 header.top.mgw-in-header .top-in,header.top.mgw-in-header .tools{flex-wrap:nowrap}
 header.top.mgw-in-header .brand{flex:none;min-width:0}
 @media (max-width:700px){
 .mgw-slot .mgw-bar{gap:4px;padding:0;border:0;background:transparent;box-shadow:none;border-radius:0}
-.mgw-slot .mgw-bar .action-btn span{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.mgw-slot .mgw-bar .action-btn{position:relative;width:36px;height:36px;min-height:36px;min-width:36px;padding:0;border-radius:50%;justify-content:center;gap:0}
+.mgw-slot .mgw-bar .action-btn .agent-label-full{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.mgw-slot .mgw-bar .action-btn .agent-label-short{display:inline;position:static;width:auto;height:auto;padding:0;margin:0;overflow:visible;clip:auto;white-space:nowrap;border:0}
+.mgw-slot .mgw-bar .action-btn{position:relative;width:auto;height:36px;min-height:36px;min-width:0;padding:0 10px 0 8px;border-radius:999px;justify-content:center;gap:4px;font-size:12px}
 .mgw-slot .mgw-btn{width:36px;height:36px}
 header.top.mgw-in-header .top-in{gap:8px}
 header.top.mgw-in-header .tools{gap:4px}
@@ -29,15 +31,15 @@ header.top.mgw-in-header .brand img,header.top.mgw-in-header .brand-logo{height:
 }
 @media (max-width:430px){
 .mgw-slot .mgw-bar{gap:3px}
-.mgw-slot .mgw-bar .action-btn{width:32px;height:32px;min-height:32px;min-width:32px}
-.mgw-slot .mgw-bar .action-btn svg{width:16px;height:16px}
-.mgw-slot .mgw-btn{width:32px;height:32px}
-.mgw-slot .mgw-btn svg{width:16px;height:16px}
-header.top.mgw-in-header .top-in{gap:6px}
+.mgw-slot .mgw-bar .action-btn{height:32px;min-height:32px;padding:0 8px 0 6px;font-size:11px;gap:3px}
+.mgw-slot .mgw-bar .action-btn svg{width:14px;height:14px}
+.mgw-slot .mgw-btn{width:30px;height:30px}
+.mgw-slot .mgw-btn svg{width:15px;height:15px}
+header.top.mgw-in-header .top-in{gap:4px;padding-inline:12px}
 header.top.mgw-in-header .tools{gap:3px}
-header.top.mgw-in-header .tbtn{height:32px;min-width:32px;padding:0 5px;border-radius:9px}
-header.top.mgw-in-header .tbtn .i{width:16px;height:16px}
-header.top.mgw-in-header .brand img,header.top.mgw-in-header .brand-logo{height:32px;max-width:min(100px,30vw)}
+header.top.mgw-in-header .tbtn{height:30px;min-width:30px;padding:0 4px;border-radius:9px}
+header.top.mgw-in-header .tbtn .i{width:15px;height:15px}
+header.top.mgw-in-header .brand img,header.top.mgw-in-header .brand-logo{height:30px;max-width:min(88px,26vw)}
 }
 .voice-sheet {
   position: fixed;
