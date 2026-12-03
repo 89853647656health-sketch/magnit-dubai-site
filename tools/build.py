@@ -58,7 +58,7 @@ ADDRESS_COUNTRY = 'United Arab Emirates'
 STREET_ADDRESS = 'Shop No. 3, Al Sabkha Building, Nasser Square'
 ADDRESS_LOCALITY = 'Deira, Dubai'
 SLOGAN_EN = 'SMART TECHNOLOGY. BETTER VALUE. PERSONAL SERVICE.'
-CSS_V = '20261202t60'
+CSS_V = '20261203t62'
 # Голосовой звонок с Gemini (кнопка с микрофоном над WhatsApp). Адрес API сервиса magnit-shop (не секрет).
 # Включено по «да» Арсена 25.11.2026 16:28. Кнопка появляется, только если сервер отвечает enabled.
 # MAGNIT_VOICE_CALL_API='' при сборке убирает скрипт со страниц.

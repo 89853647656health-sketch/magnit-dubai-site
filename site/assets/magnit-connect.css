@@ -387,20 +387,4 @@
 .staff-options .btn.ghost {
   justify-self: center;
 }
-.staff-callback {
-  display: grid;
-  gap: 8px;
-  width: 100%;
-  margin-top: 6px;
-}
-.staff-callback input {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 11px 12px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  font-size: 16px;
-  background: var(--card);
-  color: inherit;
-}
 .chat-sheet,.voice-sheet{z-index:1000}
