@@ -372,3 +372,28 @@ bdi{unicode-bidi:isolate}
 .dep-hours b{color:var(--tx)}
 @media (max-width:1180px){.srvs.deps{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:700px){.srvs.deps{grid-template-columns:1fr}}
+
+/* T0061: кнопки связи (агент, звонок, чат) в шапке, а не плавающей панелью внизу */
+.mgw-slot{--act:#f85d01;--on-act:#01102c;--orange:#f85d01;display:flex;align-items:center}
+.mgw-slot:empty{display:none}
+.mgw-slot{margin-inline-start:auto}
+.mgw-slot:not(:empty)+.tools{margin-inline-start:0}
+.mgw-slot .mgw-bar{position:static;inset:auto;z-index:auto;padding:0;border:0;background:none;box-shadow:none;gap:6px}
+.mgw-slot .mgw-bar .action-btn{min-height:40px;padding:6px 14px;font-size:14px}
+.mgw-slot .mgw-btn{width:40px;height:40px}
+@media (max-width:700px){
+  .top-in{gap:6px}
+  .brand img,.brand-logo{max-width:min(96px,26vw)}
+  .tools{gap:5px}
+  .tbtn{width:36px;height:36px;min-width:36px;padding:0}
+  .lang-btn span{display:none}
+  .mgw-slot .mgw-bar{gap:5px}
+  .mgw-slot .mgw-bar .action-btn{width:36px;height:36px;min-height:36px;padding:0;justify-content:center;border-radius:50%}
+  .mgw-slot .mgw-bar .action-btn span{display:none}
+  .mgw-slot .mgw-btn{width:36px;height:36px}
+}
+@media (max-width:360px){
+  .brand img,.brand-logo{max-width:80px}
+  .top-in{gap:4px}.tools,.mgw-slot .mgw-bar{gap:3px}
+  .tbtn,.mgw-slot .mgw-btn,.mgw-slot .mgw-bar .action-btn{width:34px;height:34px;min-width:34px;min-height:34px}
+}
